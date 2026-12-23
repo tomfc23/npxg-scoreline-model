@@ -16,6 +16,11 @@ uv run --offline --python 3.13 xg-predict --date 2025-08-15 --format table
 uv run --offline --python 3.13 xg-predict --next-days 7 --league epl --format json
 ```
 
+Future fixture windows automatically fetch the latest FotMob fixture schedule and
+completed results, updating the cached history and match summaries before
+predicting. Pass `--offline` to skip network access or `--refresh` to force a
+refresh.
+
 Historical 2025/26 rows replay the frozen snapshot by default; pass
 `use_frozen_snapshot=False` (or CLI `--live-model`) to run the bundled boosters
 for every fixture.
@@ -49,6 +54,8 @@ rows = predict_fixtures(fixtures, history, bench)
   results never enter same-day features, ratings, additions or forecasts.
 - The bundled boosters are the frozen 2024-reproduction fits; known 2025/26
   historical rows replay the frozen prediction snapshot by default.
-- Offline only: no data-collection or training scripts, and no automatic
-  fixture refresh. New fixtures or history must be provided via the
-  `fixtures`/`history` arguments or updated bundled data.
+- Future windows auto-refresh from FotMob HTML pages for the five supported
+  leagues, downloading completed match pages into the compact history and
+  summaries caches. If refresh fails, cached data is used with a warning.
+- No training scripts are included; new fixtures or history can also be passed
+  via the `fixtures`/`history` arguments.

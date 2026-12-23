@@ -206,8 +206,8 @@
       "id": "match_summaries",
       "path": "match_summaries.json.bz2",
       "role": "compact_historical_match_summaries",
-      "bytes": 948953,
-      "sha256": "3cf2f29cede596f17c9d609d7fa5093f145234716749404e4f1e9ba8d77bf230"
+      "bytes": 1031476,
+      "sha256": "d93691e17854bb415c7b15a8c2e8d7ed17be20aedb27ee29b8a9295c8ca7a58f"
     }
   ],
   "snapshots": {
@@ -369,9 +369,9 @@
     "files": {
       "xg-model-a/team-matches.csv.gz": {
         "path": "xg-model-a/team-matches.csv.gz",
-        "bytes": 266599,
+        "bytes": 284886,
         "rows": 21458,
-        "sha256": "bf943c0ad80308f8a9d8a6a576be09e47a5d7dae4a16a563b232a7d42bf7f2d7"
+        "sha256": "5c85e37000e47c53eb41b355f7dfd497a6f91d7fe4a713a1341683c94fbff526"
       }
     }
   },

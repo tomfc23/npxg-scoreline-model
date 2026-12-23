@@ -19,7 +19,9 @@ from .refresh import (
     RefreshError,
     check_freshness,
     load_schedule_fixtures,
+    needs_refresh,
     normalize_league,
+    refresh_data,
 )
 from .registry import BenchmarkError, load_benchmark
 
@@ -141,6 +143,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--live-model", action="store_true",
                         help="run bundled booster models instead of frozen 2025/26 snapshot replay")
     parser.add_argument("--stale-after-days", type=int, default=7)
+    parser.add_argument("--offline", action="store_true",
+                        help="skip automatic FotMob refresh and use the bundled cached data")
+    parser.add_argument("--refresh", action="store_true",
+                        help="force a FotMob refresh before predicting")
     return parser
 
 
@@ -151,6 +157,20 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("use either --date or --next-days, not both")
     try:
         leagues = _parse_leagues(args.league)
+        if not args.offline and (args.refresh or needs_refresh(
+                ROOT, date_value=args.date, next_days=args.next_days)):
+            try:
+                report = refresh_data(ROOT, date_value=args.date, next_days=args.next_days,
+                                      leagues=leagues)
+                if report.get("matches_added") or report.get("fixtures_added"):
+                    print(f"Refreshed FotMob data: {report.get('matches_added', 0)} new matches, "
+                          f"{report.get('fixtures_added', 0)} new fixtures", file=sys.stderr)
+                if report.get("failures"):
+                    print(f"WARNING: refresh had {len(report['failures'])} failure(s): "
+                          f"{'; '.join(report['failures'][:3])}", file=sys.stderr)
+            except Exception as exc:
+                print(f"WARNING: automatic refresh failed ({exc}); using cached data",
+                      file=sys.stderr)
         fixtures = load_schedule_fixtures(ROOT, date_value=args.date,
                                           next_days=args.next_days, leagues=leagues)
         team_matches_path = ROOT / "xg-model-a" / "team-matches.csv.gz"
