@@ -10,10 +10,10 @@ Requirements: Python 3.13 and `uv`.
 
 ```sh
 uv sync --python 3.13
-uv run --offline --python 3.13 python -m pytest -q
+uv run --python 3.13 python -m pytest -q
 
-uv run --offline --python 3.13 xg-predict --date 2025-08-15 --format table
-uv run --offline --python 3.13 xg-predict --next-days 7 --league epl --format json
+uv run --python 3.13 xg-predict --date 2025-08-15 --format table
+uv run --python 3.13 xg-predict --next-days 7 --league epl --format json
 ```
 
 Future fixture windows automatically fetch the latest FotMob fixture schedule and
