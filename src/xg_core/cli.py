@@ -143,8 +143,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--live-model", action="store_true",
                         help="run bundled booster models instead of frozen 2025/26 snapshot replay")
     parser.add_argument("--stale-after-days", type=int, default=7)
-    parser.add_argument("--offline", action="store_true",
-                        help="skip automatic FotMob refresh and use the bundled cached data")
     parser.add_argument("--refresh", action="store_true",
                         help="force a FotMob refresh before predicting")
     return parser
@@ -157,8 +155,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("use either --date or --next-days, not both")
     try:
         leagues = _parse_leagues(args.league)
-        if not args.offline and (args.refresh or needs_refresh(
-                ROOT, date_value=args.date, next_days=args.next_days)):
+        if args.refresh or needs_refresh(ROOT, date_value=args.date, next_days=args.next_days):
             try:
                 report = refresh_data(ROOT, date_value=args.date, next_days=args.next_days,
                                       leagues=leagues)

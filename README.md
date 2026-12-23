@@ -18,8 +18,7 @@ uv run --offline --python 3.13 xg-predict --next-days 7 --league epl --format js
 
 Future fixture windows automatically fetch the latest FotMob fixture schedule and
 completed results, updating the cached history and match summaries before
-predicting. Pass `--offline` to skip network access or `--refresh` to force a
-refresh.
+predicting. Pass `--refresh` to force a refresh.
 
 Historical 2025/26 rows replay the frozen snapshot by default; pass
 `use_frozen_snapshot=False` (or CLI `--live-model`) to run the bundled boosters
