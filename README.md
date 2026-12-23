@@ -24,6 +24,11 @@ Historical 2025/26 rows replay the frozen snapshot by default; pass
 `use_frozen_snapshot=False` (or CLI `--live-model`) to run the bundled boosters
 for every fixture.
 
+## Benchmarks
+
+See [BENCHMARKS.md](BENCHMARKS.md) for 1X2 log loss, Brier, RPS and accuracy
+for the current model and simple baselines in 2025/26 and 2026/27.
+
 ## What is included
 
 - `src/xg_core/` — inference engine, CLI, frozen bundle registry, causal
