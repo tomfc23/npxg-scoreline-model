@@ -1,0 +1,383 @@
+{
+  "release": "v1_placement_dc",
+  "name": "v1_placement_dc",
+  "version": "1.0.0",
+  "description": "Frozen v1.0 benchmark release bundle: equal-average tuned Model A + three-part Model C npxG, frozen shot placement (k1=25, carry=1.0), UTC-day venue additions, and global Dixon-Coles with frozen placement rho -0.039300823489099544.",
+  "created": "2026-12-22",
+  "schema_version": 1,
+  "config_version": 1,
+  "pipeline_version": "1.0.0",
+  "artifact_version": "v1_placement_dc",
+  "frozen_rho": {
+    "placement": -0.039300823489099544,
+    "base": -0.03863170857098721,
+    "source": "xg-monte-carlo/results/dixon_coles.json fits.placement.rho / fits.base.rho"
+  },
+  "bootstrap": {
+    "draws": 5000,
+    "seed": 42,
+    "chunk": 250,
+    "clusters": "ISO UTC week"
+  },
+  "artifacts": [
+    {
+      "id": "hyperparameters",
+      "path": "hyperparameters.json",
+      "role": "frozen_hyperparameters",
+      "bytes": 12044,
+      "sha256": "c3d0360f83030b6e49381672af5062a56995f7b1b4c454c851d2423b2055114c"
+    },
+    {
+      "id": "schema_model_a",
+      "path": "model_a.json",
+      "role": "schema",
+      "bytes": 10522,
+      "sha256": "63db10ecaa7a657156f3a06d49973e31c40a651af65e2c95affe3aeda7bfe09e"
+    },
+    {
+      "id": "schema_model_c",
+      "path": "model_c.json",
+      "role": "schema",
+      "bytes": 7235,
+      "sha256": "5e0e9fa00a00b256150bf024c5e767f97888f0babeaf75b5131be457b5899efc"
+    },
+    {
+      "id": "schema_placement",
+      "path": "placement.json",
+      "role": "schema",
+      "bytes": 3292,
+      "sha256": "eab06fd073bfc943bbb0d7cb9397f873d09c73e329e64d020d2e13174d1a8527"
+    },
+    {
+      "id": "schema_team_matches",
+      "path": "team_matches.json",
+      "role": "schema",
+      "bytes": 1778,
+      "sha256": "a486008d0ea2a9d7e632f7f8649443c44ce0c3c8fab15c94b786970e5b68088e"
+    },
+    {
+      "id": "predictions_2025",
+      "path": "predictions_2025.csv.gz",
+      "role": "frozen_table",
+      "bytes": 145566,
+      "sha256": "cda8de7529998b2d064a99517e09539e078dc9ce7fc74167859a76e7d3800c46",
+      "rows": 3504,
+      "source_path": "xg-2025-eval/results/predictions.csv",
+      "source_sha256": "ff763f73833945e8ec023651ffda45c4f48aad9e8155b16dd4a789778384b6c7"
+    },
+    {
+      "id": "benchmark_forecasts_2025",
+      "path": "benchmark_forecasts_2025.csv.gz",
+      "role": "frozen_table",
+      "bytes": 160541,
+      "sha256": "a5f94c76efc9acfd534259fd247be34e44908819e36e56a54e199bc1f25c543b",
+      "rows": 1752,
+      "source_path": "xg-2025-eval/results/benchmark_forecasts.csv",
+      "source_sha256": "603535e785e41b2b19704a3e59cf35701f10cb83856567bbe0efd54c7c585c94"
+    },
+    {
+      "id": "placement_2025",
+      "path": "placement_2025.csv.gz",
+      "role": "frozen_table",
+      "bytes": 141099,
+      "sha256": "67ef33485eb82861432be35f88021fe35e2b4c83313f250850c5122e668c8021",
+      "rows": 3504,
+      "source_path": "xg-finishing/results/placement_2025.csv",
+      "source_sha256": "44b75e44ea2f7eb73b4bd177ec5f792fd3a4de0a355d65b029a051ee51898587"
+    },
+    {
+      "id": "placement_2024_inputs",
+      "path": "placement_2024_inputs.csv.gz",
+      "role": "frozen_table",
+      "bytes": 73305,
+      "sha256": "ee290af5702c1dd0cff2186dbe3a8057bd00973cce5b2da41c2ab3ae7c590053",
+      "rows": 1751,
+      "source_path": "xg-monte-carlo/results/forecasts.csv",
+      "source_sha256": "01386b64e943ab46e8104973b0d6a1fd85977b37393034f7877b34b03806cbe3"
+    },
+    {
+      "id": "reference_2024",
+      "path": "reference_2024.json",
+      "role": "result_reference",
+      "bytes": 866,
+      "sha256": "05f1c87e173f3e4ddffb1aa8252f412d15d388c08d0b4a5214da3eef17fa3953"
+    },
+    {
+      "id": "booster_model_a_catboost",
+      "path": "boosters/model_a_catboost.cbm",
+      "role": "booster",
+      "bytes": 125312,
+      "sha256": "e134da3c99889b8c41273c567efeffde564533ad8a6bb676bab30049165dc119",
+      "source_path": "xg-model-a/tuning/results/winner_catboost_cb_d4_n350_augmented_residual.cbm",
+      "fit_years": [
+        2021,
+        2022,
+        2023
+      ],
+      "eval_season": "2024/2025",
+      "reproduction_reference": "xg-2025-eval/kernels/model-a-2025/output/reproduction_2024.csv",
+      "provenance": "available 2024-reproduction fit; 2025/26 final booster weights unavailable"
+    },
+    {
+      "id": "booster_model_a_xgboost",
+      "path": "boosters/model_a_xgboost.json",
+      "role": "booster",
+      "bytes": 229192,
+      "sha256": "f28f0303f22e55382e5e1c19c610bec07d73e9e519a38bbf1adb7bdc887f4a6c",
+      "source_path": "xg-model-a/tuning/results/winner_xgboost_xgb_d3_n200_augmented_residual.json",
+      "fit_years": [
+        2021,
+        2022,
+        2023
+      ],
+      "eval_season": "2024/2025",
+      "reproduction_reference": "xg-2025-eval/kernels/model-a-2025/output/reproduction_2024.csv",
+      "provenance": "available 2024-reproduction fit; 2025/26 final booster weights unavailable"
+    },
+    {
+      "id": "booster_model_c_fast",
+      "path": "boosters/model_c_fast.cbm",
+      "role": "booster",
+      "bytes": 92584,
+      "sha256": "83efc886d570fa7c9a5f07e483c8e879839fbf53eb7cafa4f6a302e283b1ff68",
+      "source_path": "xg-model-c/results/fast.cbm",
+      "source_commit": "78a276a",
+      "fit_years": [
+        2021,
+        2022,
+        2023
+      ],
+      "eval_season": "2024/2025",
+      "reproduction_reference": "xg-2025-eval/kernels/model-c-2025/output/reproduction_2024.csv",
+      "provenance": "available 2024-reproduction fit; 2025/26 final booster weights unavailable"
+    },
+    {
+      "id": "booster_model_c_open",
+      "path": "boosters/model_c_open.cbm",
+      "role": "booster",
+      "bytes": 92248,
+      "sha256": "467da2ea6f9ba6e942019780f6ea22ffd6045761e324b445cfdaec8c4bff7048",
+      "source_path": "xg-model-c/results/open.cbm",
+      "source_commit": "78a276a",
+      "fit_years": [
+        2021,
+        2022,
+        2023
+      ],
+      "eval_season": "2024/2025",
+      "reproduction_reference": "xg-2025-eval/kernels/model-c-2025/output/reproduction_2024.csv",
+      "provenance": "available 2024-reproduction fit; 2025/26 final booster weights unavailable"
+    },
+    {
+      "id": "booster_model_c_other",
+      "path": "boosters/model_c_other.cbm",
+      "role": "booster",
+      "bytes": 92320,
+      "sha256": "716dd171bdce51a8a89226fcdfc6baedbc1dc79bb56bee185997f01ed6539200",
+      "source_path": "xg-model-c/results/other.cbm",
+      "source_commit": "78a276a",
+      "fit_years": [
+        2021,
+        2022,
+        2023
+      ],
+      "eval_season": "2024/2025",
+      "reproduction_reference": "xg-2025-eval/kernels/model-c-2025/output/reproduction_2024.csv",
+      "provenance": "available 2024-reproduction fit; 2025/26 final booster weights unavailable"
+    },
+    {
+      "id": "booster_model_c_set",
+      "path": "boosters/model_c_set.cbm",
+      "role": "booster",
+      "bytes": 39016,
+      "sha256": "8d410697b1981ef1a443a4923b17ba277b426dcfb08375b5215a281e6bc89048",
+      "source_path": "xg-model-c/results/set.cbm",
+      "source_commit": "78a276a",
+      "fit_years": [
+        2021,
+        2022,
+        2023
+      ],
+      "eval_season": "2024/2025",
+      "reproduction_reference": "xg-2025-eval/kernels/model-c-2025/output/reproduction_2024.csv",
+      "provenance": "available 2024-reproduction fit; 2025/26 final booster weights unavailable"
+    },
+    {
+      "id": "match_summaries",
+      "path": "match_summaries.json.bz2",
+      "role": "compact_historical_match_summaries",
+      "bytes": 948953,
+      "sha256": "3cf2f29cede596f17c9d609d7fa5093f145234716749404e4f1e9ba8d77bf230"
+    }
+  ],
+  "snapshots": {
+    "predictions_2025": {
+      "path": "predictions_2025.csv",
+      "source_path": "xg-2025-eval/results/predictions.csv",
+      "source_sha256": "ff763f73833945e8ec023651ffda45c4f48aad9e8155b16dd4a789778384b6c7",
+      "rows": 3504
+    },
+    "benchmark_forecasts_2025": {
+      "path": "benchmark_forecasts_2025.csv",
+      "source_path": "xg-2025-eval/results/benchmark_forecasts.csv",
+      "source_sha256": "603535e785e41b2b19704a3e59cf35701f10cb83856567bbe0efd54c7c585c94",
+      "rows": 1752
+    },
+    "placement_2025": {
+      "path": "placement_2025.csv",
+      "source_path": "xg-finishing/results/placement_2025.csv",
+      "source_sha256": "44b75e44ea2f7eb73b4bd177ec5f792fd3a4de0a355d65b029a051ee51898587",
+      "rows": 3504
+    },
+    "placement_2024_inputs": {
+      "path": "placement_2024_inputs.csv",
+      "source_path": "xg-monte-carlo/results/forecasts.csv",
+      "source_sha256": "01386b64e943ab46e8104973b0d6a1fd85977b37393034f7877b34b03806cbe3",
+      "rows": 1751,
+      "filter": "model == 'placement'",
+      "columns": [
+        "match_id",
+        "kickoff_utc",
+        "date",
+        "league",
+        "home",
+        "away",
+        "home_goals",
+        "away_goals",
+        "actual_outcome",
+        "home_add",
+        "away_add",
+        "home_rate",
+        "away_rate"
+      ]
+    }
+  },
+  "expected_metrics": {
+    "2024/2025": {
+      "model": "placement_global_dc",
+      "season": "2024/2025",
+      "matches": 1751,
+      "rho": -0.039300823489099544,
+      "log_loss": 0.9826495601757709,
+      "brier": 0.5850828498404844,
+      "rps": 0.20001155912434715,
+      "ece": 0.029368046259684852,
+      "accuracy": 0.5322672758423758,
+      "correct": 932,
+      "draw_brier": 0.1850597315917901,
+      "draw_top_picks": 0,
+      "predicted_frequency": {
+        "H": 0.4442799081163903,
+        "D": 0.24460265944179826,
+        "A": 0.3111174324418115
+      },
+      "source": "recomputed with xg_core.metrics from frozen placement forecast rates + placement rho; see reference_2024.json"
+    },
+    "2025/2026": {
+      "model": "placement_global_dc",
+      "season": "2025/2026",
+      "matches": 1752,
+      "rho": -0.039300823489099544,
+      "log_loss": 0.9951630263644942,
+      "brier": 0.5931373283941815,
+      "rps": 0.20254031183685417,
+      "ece": 0.025971386322593475,
+      "accuracy": 0.519406392694064,
+      "correct": 910,
+      "draw_brier": 0.18805670472047323,
+      "draw_top_picks": 0,
+      "predicted_frequency": {
+        "H": 0.43921986094421883,
+        "D": 0.2461197641119278,
+        "A": 0.3146603749438533
+      },
+      "source": "xg-2025-eval/results/official_benchmark.json metrics; matched exactly by benchmark_forecasts_2025.csv"
+    }
+  },
+  "expected_canonical_reproduction": {
+    "source": "xg-2025-eval/results/evaluation.json reproduction",
+    "model_a": {
+      "winner_rmse": 0.6803459059,
+      "winner_rmse_exact": 0.6803459059379362,
+      "mae": 0.5258291055352622,
+      "bias": 0.009708079384533464,
+      "rows_compared": 3502,
+      "row_range": [
+        14452,
+        17953
+      ],
+      "max_abs_winner_diff": 0.0
+    },
+    "model_c": {
+      "three_rmse": 0.67829184,
+      "three_rmse_exact": 0.6782918399696973,
+      "two_rmse": 0.6792633068,
+      "two_rmse_exact": 0.6792633067818468,
+      "three_mae": 0.5265840668190988,
+      "three_bias": 0.030246267382655113,
+      "two_mae": 0.5272210707814022,
+      "two_bias": 0.026402082308144677,
+      "rows_compared": 3502,
+      "row_range": [
+        14452,
+        17953
+      ],
+      "max_abs_diff_three": 0.0,
+      "max_abs_diff_two": 0.0
+    }
+  },
+  "market_frontier": {
+    "description": "2025/26 closing market frontier reference: market-average closing odds with multiplicative vig removal (1,752 matches), benchmark-only (never model features).",
+    "source_files": [
+      "xg-2025-eval/market/results.json",
+      "xg-2025-eval/market/lineup_frontier_results.json"
+    ],
+    "market": {
+      "source": "avg_closing",
+      "vig_method": "multiplicative",
+      "matches": 1752,
+      "log_loss": 0.9774406425506449,
+      "brier": 0.582044910283339,
+      "rps": 0.19754043682727643,
+      "ece": 0.021633907884327053,
+      "accuracy": 0.5348173515981736,
+      "correct": 937
+    },
+    "market_minus_official_placement_global_dc": {
+      "log_loss": {
+        "observed": -0.017722383813849312,
+        "lo": -0.024444536955019216,
+        "hi": -0.010665198010572228,
+        "draws": 5000,
+        "seed": 42
+      },
+      "rps": {
+        "observed": -0.004999875009577721,
+        "lo": -0.0070657976366304475,
+        "hi": -0.0028289915058125033
+      },
+      "brier": {
+        "observed": -0.011092418110842535,
+        "lo": -0.016016544950889854,
+        "hi": -0.006036103829646024
+      }
+    },
+    "context": "Market edge is significant overall (negative delta means market better). Lineup features close only ~1% of the market gap; closing odds are benchmark-only and never used as features or for calibration.",
+    "delta_sign": "market minus official; negative => market better (lower loss)"
+  },
+  "expected_data": {
+    "files": {
+      "xg-model-a/team-matches.csv.gz": {
+        "path": "xg-model-a/team-matches.csv.gz",
+        "bytes": 266599,
+        "rows": 21458,
+        "sha256": "bf943c0ad80308f8a9d8a6a576be09e47a5d7dae4a16a563b232a7d42bf7f2d7"
+      }
+    }
+  },
+  "integrity": {
+    "hash_algorithm": "sha256",
+    "self_contained": "all snapshot paths resolve relative to this bundle; no research-folder imports required by registry"
+  },
+  "booster_note": "Bundled boosters are the available frozen 2024/25 reproduction fits (fit years 2021-2023). Known 2025/26 historical predictions use the predictions_2025 snapshot for exact benchmark replay; unseen fixtures run these boosters."
+}

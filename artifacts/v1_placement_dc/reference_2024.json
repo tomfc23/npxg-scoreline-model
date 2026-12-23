@@ -1,0 +1,26 @@
+{
+  "description": "Reference 2024/25 Placement + global Dixon-Coles evaluation (1,751 matches), recomputed from frozen placement forecast rates with xg_core.metrics.",
+  "model": "placement_global_dc",
+  "rho": -0.039300823489099544,
+  "rho_source": "xg-monte-carlo/results/dixon_coles.json fits.placement.rho",
+  "inputs": {
+    "placement_2024_inputs": "placement_2024_inputs.csv",
+    "source": "xg-monte-carlo/results/forecasts.csv"
+  },
+  "metrics": {
+    "matches": 1751,
+    "accuracy": 0.5322672758423758,
+    "correct": 932,
+    "brier": 0.5850828498404844,
+    "log_loss": 0.9826495601757709,
+    "predicted_frequency": {
+      "H": 0.4442799081163903,
+      "D": 0.24460265944179826,
+      "A": 0.3111174324418115
+    },
+    "draw_brier": 0.1850597315917901,
+    "draw_top_picks": 0,
+    "rps": 0.20001155912434715,
+    "ece": 0.029368046259684852
+  }
+}

@@ -1,0 +1,28 @@
+[project]
+name = "npxg-scoreline-model"
+version = "0.1.0"
+description = "Minimal offline npxG and scoreline inference engine with frozen models"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+scripts = { xg-predict = "xg_core.cli:main" }
+dependencies = [
+    "numpy==2.5.5",
+    "xgboost==3.4.1",
+    "catboost==1.2.10",
+    "pytest==9.2.0",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["xg_core*"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

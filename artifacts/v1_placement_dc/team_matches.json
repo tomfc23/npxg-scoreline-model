@@ -1,0 +1,72 @@
+{
+  "schema_id": "team_matches",
+  "version": 1,
+  "path": "xg-model-a/team-matches.csv",
+  "columns": [
+    "kickoff_utc",
+    "match_id",
+    "league",
+    "season",
+    "venue",
+    "team_id",
+    "team",
+    "opponent_id",
+    "opponent",
+    "npxg_for",
+    "npxg_against",
+    "shot_count_mismatch"
+  ],
+  "rows": 21458,
+  "matches": 10729,
+  "row_identity": "0-based data-row index (not CSV line number); paired home then away; ordered by (kickoff_utc, match_id)",
+  "row_range": [
+    0,
+    21457
+  ],
+  "year_ranges": {
+    "2024/2025": [
+      14452,
+      17953
+    ],
+    "2025/2026": [
+      17954,
+      21457
+    ]
+  },
+  "seasons": [
+    "2020/2021",
+    "2021/2022",
+    "2022/2023",
+    "2023/2024",
+    "2024/2025",
+    "2025/2026"
+  ],
+  "leagues": [
+    "Bundesliga",
+    "La Liga",
+    "Ligue 1",
+    "Premier League",
+    "Serie A"
+  ],
+  "column_contracts": {
+    "kickoff_utc": "UTC Z kickoff timestamp",
+    "match_id": "FotMob match id",
+    "league": "league name",
+    "season": "season label YYYY/YYYY",
+    "venue": "home or away; pair order is home then away",
+    "team_id": "team id",
+    "team": "team name",
+    "opponent_id": "opponent team id",
+    "opponent": "opponent team name",
+    "npxg_for": "reported team non-penalty xG target",
+    "npxg_against": "opposing team npxg_for (never a pre-match input)",
+    "shot_count_mismatch": "1 if fixture carries shot-count mismatch flag, else 0"
+  },
+  "missing_xg_policy": "fixtures with missing reported npxG on either side are excluded (missing 3 fixtures); missing xG distinct from measured zero",
+  "source_data": {
+    "path": "xg-model-a/team-matches.csv",
+    "bytes": 2120286,
+    "rows": 21458,
+    "sha256": "5f83a9fb533cdbfcba073bc87f6b26dafdd49d9ca00733c3f50f7d8ad4477d59"
+  }
+}

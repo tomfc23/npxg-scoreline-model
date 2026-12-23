@@ -1,0 +1,120 @@
+{
+  "schema_id": "placement",
+  "version": 1,
+  "finishing_data": {
+    "path": "xg-finishing/data.csv",
+    "columns": [
+      "row",
+      "year",
+      "date",
+      "match_id",
+      "league",
+      "team",
+      "opp",
+      "npxg",
+      "goals",
+      "xgot",
+      "base"
+    ],
+    "rows": 17954,
+    "row_range": [
+      0,
+      17953
+    ],
+    "years": [
+      2020,
+      2024
+    ],
+    "column_contracts": {
+      "row": "0-based canonical team-row index (matches team-matches order)",
+      "year": "season start year: 2020..2024",
+      "date": "UTC calendar date YYYY-MM-DD",
+      "match_id": "FotMob match id",
+      "league": "league name",
+      "team": "team id",
+      "opp": "opponent team id",
+      "npxg": "reported non-penalty xG",
+      "goals": "non-penalty non-own goals; blank when unavailable",
+      "xgot": "summed xGOT for unblocked on-target non-penalty non-own shots; blank when unreliable/missing",
+      "base": "frozen A+C base rate"
+    },
+    "source_data": {
+      "path": "xg-finishing/data.csv",
+      "bytes": 1443752,
+      "rows": 17954,
+      "sha256": "e098422f95978dea27b9b43a1a6a4d4cb75619e2d9b474bababb0dec9fef4107"
+    }
+  },
+  "predictions_2024": {
+    "path": "xg-finishing/results/predictions.csv",
+    "columns": [
+      "row",
+      "year",
+      "match_id",
+      "goals",
+      "base",
+      "league",
+      "finishing",
+      "conceding",
+      "combined",
+      "placement",
+      "stopping",
+      "postshot"
+    ],
+    "rows": 3502,
+    "row_range": [
+      14452,
+      17953
+    ],
+    "year": 2024,
+    "season": "2024/2025",
+    "source_data": {
+      "path": "xg-finishing/results/predictions.csv",
+      "bytes": 603245,
+      "rows": 3502,
+      "sha256": "362898f56397f42a0c66997e2d119c124f65f7a85230ea55035a786766dd9626"
+    }
+  },
+  "placement_2025": {
+    "path": "xg-finishing/results/placement_2025.csv",
+    "columns": [
+      "row",
+      "year",
+      "date",
+      "match_id",
+      "league",
+      "team",
+      "opp",
+      "npxg",
+      "goals",
+      "xgot",
+      "base",
+      "placement"
+    ],
+    "rows": 3504,
+    "row_range": [
+      17954,
+      21457
+    ],
+    "year": 2025,
+    "season": "2025/2026",
+    "source_data": {
+      "path": "xg-finishing/results/placement_2025.csv",
+      "bytes": 400350,
+      "rows": 3504,
+      "sha256": "44b75e44ea2f7eb73b4bd177ec5f792fd3a4de0a355d65b029a051ee51898587"
+    }
+  },
+  "frozen_parameters": {
+    "family": "placement",
+    "k1": 25,
+    "carry": 1.0,
+    "floor": 1e-06,
+    "prior": 100.0,
+    "ratio": "(numerator + k * league_rate) / (denominator + k)",
+    "league_prior_rule": "(prior league numerator + 100) / (prior league denominator + 100), expanding separately within each league; league rates are not decayed",
+    "placement_rate": "base * placement_ratio; team cumulative reliable xgot / team cumulative npxg; team numerators/denominators multiplied by carry at each new season",
+    "causal_order": "UTC-day batch: forecast all fixtures on a UTC date before applying that day's updates; rows with blank goals skipped; missing xgot rows skipped for placement",
+    "history": "history through 2024/25 from xg-finishing/data.csv, then UTC-day 2025/26 updates; 2024/25 column must reproduce predictions.csv placement exactly"
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "release": "v1_placement_dc",
+  "model_a": {
+    "selected_rating": "cand_ga0.04_gd0.04_c0.85",
+    "feature_set": "augmented",
+    "feature_set_columns": [
+      "baseline",
+      "rating",
+      "league_premier_league",
+      "league_laliga",
+      "league_bundesliga",
+      "league_serie_a",
+      "league_ligue_1",
+      "venue_home",
+      "self_rest_days",
+      "opp_rest_days",
+      "self_history_count",
+      "opp_history_count",
+      "self_npxg_for_5",
+      "self_npxg_against_5",
+      "self_shots_for_5",
+      "self_shots_against_5",
+      "self_quality_for_5",
+      "self_quality_against_5",
+      "self_npxg_for_10",
+      "self_npxg_against_10",
+      "self_shots_for_10",
+      "self_shots_against_10",
+      "self_quality_for_10",
+      "self_quality_against_10",
+      "self_npxg_for_20",
+      "self_npxg_against_20",
+      "self_shots_for_20",
+      "self_shots_against_20",
+      "self_quality_for_20",
+      "self_quality_against_20",
+      "opp_npxg_for_5",
+      "opp_npxg_against_5",
+      "opp_shots_for_5",
+      "opp_shots_against_5",
+      "opp_quality_for_5",
+      "opp_quality_against_5",
+      "opp_npxg_for_10",
+      "opp_npxg_against_10",
+      "opp_shots_for_10",
+      "opp_shots_against_10",
+      "opp_quality_for_10",
+      "opp_quality_against_10",
+      "opp_npxg_for_20",
+      "opp_npxg_against_20",
+      "opp_shots_for_20",
+      "opp_shots_against_20",
+      "opp_quality_for_20",
+      "opp_quality_against_20",
+      "ew_self_box_shots_for",
+      "ew_self_box_shots_against",
+      "ew_self_corners_for",
+      "ew_self_corners_against",
+      "ew_self_big_chances_for",
+      "ew_self_big_chances_against",
+      "ew_self_possession_for",
+      "ew_self_possession_against",
+      "ew_self_open_play_xg_for",
+      "ew_self_open_play_xg_against",
+      "ew_self_npxg_trend_for",
+      "ew_self_npxg_trend_against",
+      "ew_opp_box_shots_for",
+      "ew_opp_box_shots_against",
+      "ew_opp_corners_for",
+      "ew_opp_corners_against",
+      "ew_opp_big_chances_for",
+      "ew_opp_big_chances_against",
+      "ew_opp_possession_for",
+      "ew_opp_possession_against",
+      "ew_opp_open_play_xg_for",
+      "ew_opp_open_play_xg_against",
+      "ew_opp_npxg_trend_for",
+      "ew_opp_npxg_trend_against",
+      "selected_rating"
+    ],
+    "feature_set_composition": "48 original pre-match features + 24 exponentially weighted features + selected candidate rating",
+    "n_predictors": 73,
+    "target_mode": "residual",
+    "xgboost": {
+      "config": "xgb_d3_n200",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 3,
+        "learning_rate": 0.04,
+        "reg_lambda": 10.0,
+        "min_child_weight": 20,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "tree_method": "hist",
+        "device": "cuda",
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "shrink": 0.5
+    },
+    "catboost": {
+      "config": "cb_d4_n350",
+      "params": {
+        "iterations": 350,
+        "depth": 4,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 20.0,
+        "loss_function": "RMSE",
+        "boosting_type": "Plain",
+        "random_seed": 42,
+        "task_type": "GPU",
+        "devices": "0",
+        "allow_writing_files": false,
+        "verbose": false
+      },
+      "shrink": 1.0
+    },
+    "weights": {
+      "xgboost": 0.5,
+      "catboost": 1.0
+    },
+    "blend": {
+      "kind": "equal_average_of_clipped_components",
+      "formula": "clip((clip(r + 0.5*xgb_raw) + clip(r + 1.0*catboost_raw))/2, 0.0)",
+      "clip_floor": 0.0
+    },
+    "caps": {
+      "history_count": 38,
+      "rest_days": 30,
+      "columns": {
+        "self_history_count": 38,
+        "opp_history_count": 38,
+        "self_rest_days": 30,
+        "opp_rest_days": 30
+      }
+    },
+    "warmup_year": 2020,
+    "fit_start": 2021,
+    "fit_years": {
+      "reproduction_2024": [
+        2021,
+        2022,
+        2023
+      ],
+      "predictions_2025": [
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "frozen_from": "2024/25 Model A tuning winner; no refitting of choices on 2025/26"
+  },
+  "model_c": {
+    "model_name": "original_three_part_catboost",
+    "components": [
+      "open",
+      "set",
+      "other",
+      "fast"
+    ],
+    "component_depths": {
+      "open": 4,
+      "set": 2,
+      "other": 4,
+      "fast": 4
+    },
+    "params": {
+      "iterations": 250,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 10.0,
+      "loss_function": "RMSE",
+      "boosting_type": "Plain",
+      "random_seed": 42,
+      "task_type": "GPU",
+      "devices": "0",
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "valid_rows_only": true,
+    "two_formula": "clip(open + set, 0)",
+    "three_formula": "clip(other + fast + set, 0)",
+    "clip_floor": 0.0,
+    "caps": {
+      "history_count": 38,
+      "rest_days": 30
+    },
+    "warmup_year": 2020,
+    "fit_start": 2021,
+    "fit_years": {
+      "reproduction_2024": [
+        2021,
+        2022,
+        2023
+      ],
+      "predictions_2025": [
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "frozen_from": "2024/25 Model C GPU winner; no refitting of choices on 2025/26"
+  },
+  "ensemble_ac": {
+    "components": [
+      "model_a_winner",
+      "model_c_three"
+    ],
+    "weights": {
+      "model_a_winner": 0.5,
+      "model_c_three": 0.5
+    },
+    "formula": "0.5 * a_tuned + 0.5 * c_three"
+  },
+  "placement": {
+    "family": "placement",
+    "k1": 25,
+    "carry": 1.0,
+    "floor": 1e-06,
+    "prior": 100.0,
+    "ratio": "(numerator + k1 * league_rate) / (denominator + k1)",
+    "league_prior_rule": "league_rate = (prior league numerator + 100) / (prior league denominator + 100), expanding separately within each league; league rates not decayed",
+    "team_state": "team cumulative reliable xgot (numerator) / cumulative npxg (denominator); multiplied by carry at each new season",
+    "missing_xgot": "rows with blank xgot skipped for placement and its league rate",
+    "causality": "UTC-day batch: emit forecasts for all fixtures on a date before applying that date's updates; rows with blank goals skipped",
+    "history": "through 2024/25 from xg-finishing/data.csv then UTC-day 2025/26 updates",
+    "frozen_source": "xg-finishing/results/settings.json families.placement"
+  },
+  "score_model": {
+    "name": "global_dixon_coles",
+    "rho_placement": -0.039300823489099544,
+    "rho_base": -0.03863170857098721,
+    "official_uses_rho": "placement",
+    "rho_source": "xg-monte-carlo/results/dixon_coles.json fits.placement.rho",
+    "base_rho_source": "xg-monte-carlo/results/dixon_coles.json fits.base.rho",
+    "rho_fit": "maximum likelihood on 2022/23-2023/24 development matches; frozen before evaluation",
+    "tau": {
+      "00": "1 - lam*mu*rho",
+      "01": "1 + lam*rho",
+      "10": "1 + mu*rho",
+      "11": "1 - rho",
+      "otherwise": "1"
+    },
+    "probabilities": "exact normalized (home win, draw, away win) from tau-adjusted Poisson joint matrix",
+    "venue_additions": {
+      "rule": "per league and venue, cumulative converted penalties plus own goals benefiting that side divided by prior completed matches since 2020/21",
+      "league_isolation": true,
+      "causality": "UTC-day batch: all fixtures on a date use history from strictly earlier dates; updates applied after day scoring",
+      "initial": "0.0 before first prior completed match",
+      "skip_match": 4356379
+    }
+  },
+  "bootstrap": {
+    "draws": 5000,
+    "seed": 42,
+    "chunk": 250,
+    "clusters": "ISO UTC week via xg_core.metrics.week_cluster_keys",
+    "delta_sign": "candidate minus reference; negative means candidate lower/better"
+  },
+  "expected_frozen_data": {
+    "schema_version": 1,
+    "hash_algorithm": "sha256",
+    "data_manifest_path": "data_manifest.json",
+    "data_manifest_sha256": "ea25b6eb4b1bccfbe3f9f71f37d74fa2d5817eab3ff499fb2d6b7bba0501f17b",
+    "files": {
+      "xg-model-a/team-matches.csv": {
+        "path": "xg-model-a/team-matches.csv",
+        "bytes": 2120286,
+        "rows": 21458,
+        "sha256": "5f83a9fb533cdbfcba073bc87f6b26dafdd49d9ca00733c3f50f7d8ad4477d59"
+      },
+      "xg-model-a/input/features.csv": {
+        "path": "xg-model-a/input/features.csv",
+        "bytes": 12158358,
+        "rows": 21458,
+        "sha256": "d24c31559cf3c29ddf0fa8c922d802054ce082a23cbaff8019f562cd98ee0f95"
+      },
+      "xg-model-a/tuning/input/tune.csv": {
+        "path": "xg-model-a/tuning/input/tune.csv",
+        "bytes": 34359653,
+        "rows": 17954,
+        "sha256": "0dd23659ff2eab5305d639e1e1f0a801f33fae64cc7e23391e30193ec71461a6"
+      },
+      "xg-model-c/input/model_c.csv": {
+        "path": "xg-model-c/input/model_c.csv",
+        "bytes": 24555559,
+        "rows": 17954,
+        "sha256": "2f2133fd5696f636f000a5c85df108c34f32e1ef4c65d353ce4378777503bb95"
+      },
+      "xg-2025-eval/data/tune_2025.csv": {
+        "path": "xg-2025-eval/data/tune_2025.csv",
+        "bytes": 41061599,
+        "rows": 21458,
+        "sha256": "82e22e8b3c25d0189cf40945f2c299fa288a545941355c4561cdc7583024b846"
+      },
+      "xg-2025-eval/data/model_c_2025.csv": {
+        "path": "xg-2025-eval/data/model_c_2025.csv",
+        "bytes": 29360667,
+        "rows": 21458,
+        "sha256": "33c8f47e80acf53a9dc3b44fce85ad5b58c31b69ec31765c30c4434fb2892b5d"
+      },
+      "xg-finishing/data.csv": {
+        "path": "xg-finishing/data.csv",
+        "bytes": 1443752,
+        "rows": 17954,
+        "sha256": "e098422f95978dea27b9b43a1a6a4d4cb75619e2d9b474bababb0dec9fef4107"
+      },
+      "xg-finishing/results/predictions.csv": {
+        "path": "xg-finishing/results/predictions.csv",
+        "bytes": 603245,
+        "rows": 3502,
+        "sha256": "362898f56397f42a0c66997e2d119c124f65f7a85230ea55035a786766dd9626"
+      },
+      "xg-2025-eval/results/predictions.csv": {
+        "path": "xg-2025-eval/results/predictions.csv",
+        "bytes": 430892,
+        "rows": 3504,
+        "sha256": "ff763f73833945e8ec023651ffda45c4f48aad9e8155b16dd4a789778384b6c7"
+      },
+      "xg-2025-eval/results/benchmark_forecasts.csv": {
+        "path": "xg-2025-eval/results/benchmark_forecasts.csv",
+        "bytes": 430366,
+        "rows": 1752,
+        "sha256": "603535e785e41b2b19704a3e59cf35701f10cb83856567bbe0efd54c7c585c94"
+      },
+      "xg-monte-carlo/results/forecasts.csv": {
+        "path": "xg-monte-carlo/results/forecasts.csv",
+        "bytes": 971461,
+        "rows": 3502,
+        "sha256": "01386b64e943ab46e8104973b0d6a1fd85977b37393034f7877b34b03806cbe3"
+      },
+      "xg-2025-eval/data/parquet/tune_2025.parquet": {
+        "path": "xg-2025-eval/data/parquet/tune_2025.parquet",
+        "bytes": 18087774,
+        "rows": 21458,
+        "sha256": "93185fdcb9b7a7988ee6547a5541b34c284913c00a6117e5a5ba98849c7fafb0"
+      },
+      "xg-2025-eval/data/parquet/model_c_2025.parquet": {
+        "path": "xg-2025-eval/data/parquet/model_c_2025.parquet",
+        "bytes": 11984998,
+        "rows": 21458,
+        "sha256": "6bd5ca8b555f477c68a1d06553dbca8185e02f2366dfdb1e12b200e6cfab2907"
+      }
+    },
+    "other_versions": {
+      "xg-monte-carlo/results/dixon_coles.json": {
+        "sha256": "01db7727849168500e40e42f42d0e39c1f26732bede53bca28e14eb6f2649e74",
+        "bytes": 5090
+      },
+      "xg-finishing/results/settings.json": {
+        "sha256": "8b6234bda67323d6aec6be7479a98105aef8cef9b1bceb9ec60badb18b349c91",
+        "bytes": 3964
+      },
+      "xg-finishing/results/placement_2025.csv": {
+        "sha256": "44b75e44ea2f7eb73b4bd177ec5f792fd3a4de0a355d65b029a051ee51898587",
+        "bytes": 400350,
+        "rows": 3504
+      },
+      "xg-2025-eval/prospective/forecasts_2025.csv": {
+        "sha256": "c62edd06151226ff4c89ce925d44f055a247a258ccd24f3fc66646fc9d329109",
+        "bytes": 1338527,
+        "rows": 1752
+      },
+      "data_manifest.json": {
+        "sha256": "ea25b6eb4b1bccfbe3f9f71f37d74fa2d5817eab3ff499fb2d6b7bba0501f17b",
+        "bytes": 2582
+      }
+    }
+  }
+}

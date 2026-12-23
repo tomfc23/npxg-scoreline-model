@@ -1,0 +1,3 @@
+# Feature hook configuration for xg-predict.
+[features]
+providers = []
